@@ -10525,6 +10525,8 @@ components:
           $ref: '#/components/schemas/v2DownloadSummaryFileSummary'
         annotation_report:
           $ref: '#/components/schemas/v2DownloadSummaryFileSummary'
+        feature_report:
+          $ref: '#/components/schemas/v2DownloadSummaryFileSummary'
     v2DownloadSummaryDehydrated:
       type: object
       properties:
@@ -15740,7 +15742,7 @@ components:
         - FASTA
         - GBFF
         - DATASET_REPORT
-        - ANNOTATION_REPORT
+        - FEATURE_REPORT
       default: UNSPECIFIED
     
     v2SequenceFileRequestFormat:
@@ -16490,6 +16492,7 @@ components:
         - LOW
         - MEDIUM
         - HIGH
+        - NON_IDENTICAL
       default: NOT_SPECIFIED
     
     ncbiprotddv2SortById:
