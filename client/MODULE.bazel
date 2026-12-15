@@ -41,6 +41,21 @@ use_repo(
 bazel_dep(name = "aspect_bazel_lib", version = "1.38.1")
 
 bazel_dep(name = "openapi_tools_generator_bazel", version = "0.2.0")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_python", version = "2.3.3")
+
+local_runtime_repo = use_repo_rule("@rules_python//python/local_toolchains:repos.bzl", "local_runtime_repo")
+local_runtime_toolchains_repo = use_repo_rule("@rules_python//python/local_toolchains:repos.bzl", "local_runtime_toolchains_repo")
+local_runtime_repo(
+    name = "local_python3",
+    interpreter_path = "/opt/python-3.11/bin/python3.11",
+    on_failure = "fail",
+)
+local_runtime_toolchains_repo(
+    name = "local_toolchains",
+    runtimes = ["local_python3"],
+)
+register_toolchains("@local_toolchains//:all")
 
 openapi_gen = use_extension("@openapi_tools_generator_bazel//:extension.bzl", "openapi_gen")
 openapi_gen.client(
