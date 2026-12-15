@@ -14015,7 +14015,7 @@ components:
         completeness:
           $ref: '#/components/schemas/v2reportsSequenceDataReportCompleteness'
           title: 'Completeness'
-        database_provider:
+        source_database:
           type: string
           title: 'Upstream source database for this record, for example "RefSeq".'
         description:
@@ -14116,6 +14116,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/v2reportsDatabaseReference'
+        total_length:
+          type: integer
+          title: 'Total length of the feature: the sum of the lengths of all location components.'
     v2reportsSequenceFeatureLocation:
       type: object
       properties:
@@ -14167,23 +14170,26 @@ components:
     v2reportsSequenceFeatureLocationInterval:
       type: object
       properties:
-        from:
+        begin:
           type: integer
           title: 'Start position of the feature (1-based, inclusive).'
-        to:
+        end:
           type: integer
           title: 'End position of the feature (1-based, inclusive).'
         strand:
           $ref: '#/components/schemas/v2reportsSequenceFeatureLocationStrand'
           title: 'Strand of the feature location.'
-        from_status:
+        begin_status:
           $ref: '#/components/schemas/v2reportsSequenceFeatureLocationCoordinateStatus'
-          title: 'Status of the start and end coordinates, respectively.'
-        to_status:
+          title: 'Status of the begin and end coordinates, respectively.'
+        end_status:
           $ref: '#/components/schemas/v2reportsSequenceFeatureLocationCoordinateStatus'
         accession:
           type: string
           title: 'Accession for a remote component; otherwise inherited from the feature.'
+        length:
+          type: integer
+          title: 'Number of residues spanned by this interval.'
     v2reportsSequenceFeatureLocationPoint:
       type: object
       properties:
@@ -15077,6 +15083,38 @@ components:
           type: array
           items:
             type: string
+    ncbigsupgcolv2GenomePublication:
+      type: object
+      properties:
+        pmid:
+          type: string
+          format: uint64
+          title: 'PubMed identifier'
+        relation:
+          $ref: '#/components/schemas/ncbigsupgcolv2PublicationRelation'
+          title: 'Describes the relationship between the publication and the assembly submission'
+        source:
+          $ref: '#/components/schemas/ncbigsupgcolv2PublicationSource'
+          title: 'Identifies how the publication was associated with the assembly'
+        assembly_reference_scope:
+          $ref: '#/components/schemas/ncbigsupgcolv2AssemblyReferenceScope'
+          title: 'Identifies the part of the assembly version history discussed by the publication'
+        refseq:
+          type: boolean
+          title: 'Indicates whether the publication is based on RefSeq data'
+    ncbigsupgcolv2GenomePublicationReply:
+      type: object
+      properties:
+        publications:
+          type: array
+          items:
+            $ref: '#/components/schemas/ncbigsupgcolv2GenomePublication'
+    ncbigsupgcolv2GenomePublicationRequest:
+      type: object
+      properties:
+        accession:
+          type: string
+          title: 'The GenColl assembly accession'
     ncbigsupgcolv2SequenceAccessionRequest:
       type: object
       properties:
@@ -16446,6 +16484,16 @@ components:
         - ABOVE_SPECIES_TAXON
       default: UNKNOWN_GENE_WARNING_CODE
     
+    ncbigsupgcolv2AssemblyReferenceScope:
+      type: string
+      enum:
+        - REFERENCE_SCOPE_UNKNOWN
+        - REFERENCE_SCOPE_THIS_VERSION
+        - REFERENCE_SCOPE_OTHER_VERSION
+        - REFERENCE_SCOPE_WHOLE_CHAIN
+      default: REFERENCE_SCOPE_UNKNOWN
+      title: 'Which part of the assembly''s version history the publication refers to.'
+    
     ncbigsupgcolv2ChromosomeLocation:
       type: string
       enum:
@@ -16483,6 +16531,24 @@ components:
         - SEGMENT
       default: TYPE_UNKNOWN
       title: 'Represents the type information for a chromosome'
+    
+    ncbigsupgcolv2PublicationRelation:
+      type: string
+      enum:
+        - UNKNOWN_PUBLICATION_RELATION
+        - PRIMARY_PUBLICATION
+        - SECONDARY_PUBLICATION
+      default: UNKNOWN_PUBLICATION_RELATION
+    
+    ncbigsupgcolv2PublicationSource:
+      type: string
+      enum:
+        - UNKNOWN_PUBLICATION_SOURCE
+        - MANUALLY_CURATED
+        - SEQUENCE_MENTIONS_PUBLICATION
+        - BIOPROJECT_MENTIONS_PUBLICATION
+        - PUBLICATION_MENTIONS_ASSEMBLY
+      default: UNKNOWN_PUBLICATION_SOURCE
     
     ncbiprotddv2RedundancyLevel:
       type: string

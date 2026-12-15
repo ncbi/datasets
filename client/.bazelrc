@@ -1,5 +1,4 @@
 build --workspace_status_command=workspace_status.sh
-import %workspace%/build-support/bazel-mirrors/mirrors.bazelrc
 
 ###
 # Correctness guarantees
