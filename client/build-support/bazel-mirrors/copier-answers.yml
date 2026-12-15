@@ -1,0 +1,7 @@
+# Managed by Copier from https://gitlab.be-md.ncbi.nlm.nih.gov/pd/gdh/gdapi/templates/bazel-network-policy
+# Prefer shared changes upstream; local edits may need conflict resolution on update.
+# Change answers with Copier rather than editing this file manually.
+_commit: 1.0.0
+_src_path: git@gitlab.be-md.ncbi.nlm.nih.gov:pd/gdh/gdapi/templates/bazel-network-policy.git
+include_go: true
+include_seqplus_toolchains: true
